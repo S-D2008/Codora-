@@ -1,0 +1,16 @@
+async func slow_task(label, seconds) {
+    await sleep(seconds)
+    print(label, "woke up after", seconds, "seconds")
+    return seconds
+}
+
+async func main() {
+    print("spawning three tasks...")
+    let a = spawn(slow_task, "A", 3)
+    let b = spawn(slow_task, "B", 1)
+    let c = spawn(slow_task, "C", 2)
+    let results = gather(a, b, c)
+    print("all finished:", results)
+}
+
+main()

@@ -1,0 +1,11 @@
+// Demonstrates the capability-based sandbox (src/sandbox.py).
+// Run this with a restricted Capabilities object (see below) and
+// read_file/write_file/append_file only work on paths that were
+// explicitly granted -- everything else raises a Sandbox error
+// instead of silently succeeding.
+//
+// This file itself just does an allowed read/write; see
+// tests/test_sandbox.py for the "denied" case.
+write_file("examples/_sandbox_scratch.txt", "sandboxed write ok")
+let contents = read_file("examples/_sandbox_scratch.txt")
+print(contents)

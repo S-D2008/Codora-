@@ -1,0 +1,17 @@
+// Range-based for loop
+for i in 0..5 {
+    print("i =", i)
+}
+
+// List-based for loop
+let fruits = ["apple", "banana", "cherry"]
+for fruit in fruits {
+    print("fruit:", fruit)
+}
+
+// Building a list with a for loop
+let squares = []
+for n in 1..6 {
+    push(squares, n * n)
+}
+print("squares:", squares)

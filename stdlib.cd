@@ -1,0 +1,34 @@
+// Demonstrates the expanded standard library (string, math, list, type utilities)
+
+let name = "  Codora  "
+print(trim(name))
+print(upper(trim(name)))
+print(lower(upper(trim(name))))
+
+let csv = "red,green,blue"
+let colors = split(csv, ",")
+print(colors)
+print(join(colors, " | "))
+print(replace(csv, ",", " / "))
+
+print(abs(0 - 42))
+print(min(9, 2, 5))
+print(max([9, 2, 5]))
+print(round(4.5))
+print(floor(4.9))
+print(ceil(4.1))
+print(sqrt(81))
+print(pow(2, 8))
+
+let nums = [5, 3, 8, 1]
+print(sort(nums))
+print(reverse(nums))
+print(contains(nums, 8))
+print(pop(nums))
+print(nums)
+
+print(to_string(3.14))
+print(to_number("21"))
+print(type_of(21))
+print(type_of("hi"))
+print(type_of([1, 2]))

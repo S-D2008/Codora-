@@ -1,0 +1,23 @@
+// functions.codora — functions, recursion, and lists together
+
+func square(n) {
+    return n * n
+}
+
+func factorial(n) {
+    if n <= 1 {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+
+print("square(6) =", square(6))
+print("factorial(5) =", factorial(5))
+
+let squares = []
+let i = 1
+while i <= 5 {
+    push(squares, square(i))
+    i = i + 1
+}
+print("first 5 squares:", squares)

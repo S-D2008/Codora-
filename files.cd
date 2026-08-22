@@ -1,0 +1,8 @@
+// files.codora — reading and writing files
+
+write_file("test_output.txt", "Hello from Codora!")
+let contents = read_file("test_output.txt")
+print("file contents:", contents)
+
+append_file("test_output.txt", " Appended text.")
+print("after append:", read_file("test_output.txt"))

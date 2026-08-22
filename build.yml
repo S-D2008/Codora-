@@ -1,0 +1,62 @@
+name: Build Codora Executables
+
+# Runs automatically whenever you publish a GitHub Release (e.g. v0.1.0).
+# Builds a standalone executable for Windows, Linux, and macOS — no
+# Python required for end users — and attaches them to that release.
+#
+# You can also trigger it manually from the Actions tab (workflow_dispatch).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset_name: codora-linux
+            build_path: dist/codora
+          - os: windows-latest
+            asset_name: codora-windows.exe
+            build_path: dist/codora.exe
+          - os: macos-latest
+            asset_name: codora-macos
+            build_path: dist/codora
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Verify interpreter works before packaging
+        run: python tests/test_examples.py
+
+      - name: Build standalone executable
+        run: pyinstaller codora.spec
+
+      - name: Rename build output
+        shell: bash
+        run: cp "${{ matrix.build_path }}" "${{ matrix.asset_name }}"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset_name }}
+          path: ${{ matrix.asset_name }}
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset_name }}
